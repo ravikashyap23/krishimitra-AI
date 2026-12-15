@@ -1,0 +1,1 @@
+window.addEventListener('DOMContentLoaded', () => { changeLanguage('en'); updateMandiWeather('jaipur'); matchSchemes(); }); </script>
