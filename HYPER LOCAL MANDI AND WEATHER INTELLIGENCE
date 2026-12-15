@@ -1,0 +1,73 @@
+<section id="panel-mandi" class="module-panel hidden space-y-6">
+  <!-- Region Selector & AI Sell/Hold Recommendation Banner -->
+  <div class="bg-white rounded-3xl p-5 sm:p-6 shadow-md border border-emerald-200 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+    <div>
+      <span class="text-xs font-bold uppercase tracking-wider text-emerald-700">Hyper-Local Telemetry &amp; Agmarknet Feed</span>
+      <h2 class="text-2xl font-bold text-[#064E3B]">Regional Farm Weather &amp; Mandi Price Intelligence</h2>
+    </div>
+    <div class="flex items-center gap-2.5 w-full md:w-auto">
+      <label for="regionSelect" class="text-xs font-bold text-emerald-900 whitespace-nowrap">Select District:</label>
+      <select id="regionSelect" onchange="updateMandiWeather(this.value)"
+        class="w-full md:w-64 px-4 py-2.5 rounded-xl bg-[#FEFCE8] border-2 border-[#064E3B] text-sm font-bold text-[#064E3B] focus:outline-none">
+        <option value="jaipur">Rajasthan — Jaipur (Chomu Mandi)</option>
+        <option value="agartala">Tripura — Agartala (Battala Mandi)</option>
+        <option value="nashik">Maharashtra — Nashik (Lasalgaon)</option>
+        <option value="gaya">Bihar — Gaya (Belaganj / Tekari)</option>
+      </select>
+    </div>
+  </div>
+
+  <!-- 5-Day Farm Weather Advisory Cards -->
+  <div>
+    <h3 class="text-sm font-bold uppercase tracking-wider text-emerald-900 mb-3 flex items-center gap-2">
+      <i class="fa-solid fa-cloud-sun text-[#F59E0B]"></i> 5-Day Micro-Climate &amp; Spraying Suitability
+    </h3>
+    <div id="weatherCardsGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
+      <!-- Populated dynamically -->
+    </div>
+  </div>
+
+  <!-- Mandi Price Comparison & Sell vs Hold AI Insight -->
+  <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+    <div class="lg:col-span-8 bg-white rounded-3xl p-6 shadow-md border border-emerald-200 overflow-x-auto">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="text-lg font-bold text-[#064E3B]">Live Mandi Modal Prices (₹ / Quintal)</h3>
+        <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800">Updated Today • e-NAM Sync</span>
+      </div>
+      <table class="w-full text-left border-collapse">
+        <thead>
+          <tr class="border-b-2 border-emerald-100 text-xs uppercase text-emerald-700">
+            <th class="py-3 px-3">Commodity</th>
+            <th class="py-3 px-3">Local Mandi</th>
+            <th class="py-3 px-3">Nearby Mandi</th>
+            <th class="py-3 px-3">7-Day Trend</th>
+            <th class="py-3 px-3">AI Action</th>
+          </tr>
+        </thead>
+        <tbody id="mandiTableBody" class="divide-y divide-emerald-100 text-sm">
+          <!-- Populated dynamically -->
+        </tbody>
+      </table>
+    </div>
+
+    <!-- AI Sell vs Hold Card -->
+    <div class="lg:col-span-4 bg-gradient-to-br from-[#064E3B] to-emerald-900 text-white rounded-3xl p-6 shadow-lg flex flex-col justify-between">
+      <div>
+        <span class="px-3 py-1 rounded-full bg-[#F59E0B] text-[#064E3B] text-xs font-extrabold uppercase">AI Price Forecaster</span>
+        <h3 id="aiMandiHeadline" class="text-xl font-bold mt-3 mb-2">Hold Mustard for 4 Days (+₹240/Qtl Expected)</h3>
+        <p id="aiMandiReason" class="text-xs text-emerald-100 leading-relaxed">
+          Dry sunny weather over the next 72 hours allows safe farm-gate storage while regional oil-mill procurement peaks on Friday.
+        </p>
+      </div>
+      <div class="mt-5 p-3.5 rounded-2xl bg-emerald-950/70 border border-emerald-600/40">
+        <div class="flex justify-between text-xs mb-1">
+          <span class="text-emerald-300">Forecast Confidence</span>
+          <span class="font-bold text-[#F59E0B]">89%</span>
+        </div>
+        <div class="w-full h-2 bg-emerald-800 rounded-full overflow-hidden">
+          <div class="h-full bg-[#F59E0B]" style="width: 89%;"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
