@@ -1,0 +1,139 @@
+section id="panel-scanner" class="module-panel hidden grid grid-cols-1 lg:grid-cols-12 gap-6">
+  <!-- Left: Leaf Input & Sample Cases -->
+  <div class="lg:col-span-5 flex flex-col gap-5">
+    <div class="bg-white rounded-3xl p-6 shadow-md border border-emerald-200">
+      <div class="flex items-center justify-between mb-2">
+        <span class="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold">MobileNetV3 + TFLite Edge</span>
+        <span class="text-xs font-semibold text-amber-700"><i class="fa-solid fa-bolt"></i> 12MB Offline Model</span>
+      </div>
+      <h2 class="text-xl font-bold text-[#064E3B] mb-1">AI Crop Leaf Disease Triage</h2>
+      <p class="text-xs text-emerald-700 mb-4">Upload a leaf photo or select a realistic field sample below to test edge-vision diagnosis.</p>
+
+      <!-- Upload Dropzone -->
+      <label for="leafUploadInput"
+        class="flex flex-col items-center justify-center border-2 border-dashed border-emerald-400 hover:border-[#F59E0B] bg-emerald-50/60 hover:bg-amber-50/50 rounded-2xl p-5 cursor-pointer transition text-center">
+        <i class="fa-solid fa-camera text-2xl text-[#064E3B] mb-2"></i>
+        <span class="text-sm font-bold text-[#064E3B]">Upload Plant Leaf Image</span>
+        <span class="text-xs text-emerald-700 mt-0.5">Supports JPG, PNG, WebP (Works Offline)</span>
+        <input type="file" id="leafUploadInput" accept="image/*" class="hidden" onchange="handleLeafUpload(event)" />
+      </label>
+
+      <!-- 3 Built-In Realistic Sample Leaf Cards -->
+      <div class="mt-5">
+        <p class="text-xs font-bold uppercase tracking-wider text-emerald-800 mb-2.5">Or Select Field Sample Leaf:</p>
+        <div class="grid grid-cols-3 gap-2.5">
+          <!-- Sample 1: Wheat Yellow Rust -->
+          <button type="button" onclick="selectSampleLeaf('wheat')" id="sample-btn-wheat"
+            class="sample-leaf-btn p-2.5 rounded-2xl border-2 border-[#064E3B] bg-emerald-50 flex flex-col items-center text-center transition">
+            <svg viewBox="0 0 100 100" class="w-14 h-14 mb-1.5">
+              <path d="M50 8 C74 28, 78 65, 50 92 C22 65, 26 28, 50 8 Z" fill="#65A30D" stroke="#365314" stroke-width="2.5"/>
+              <path d="M50 12 L50 90" stroke="#ECFCCB" stroke-width="2"/>
+              <!-- Yellow Rust Stripes -->
+              <line x1="38" y1="30" x2="38" y2="65" stroke="#FACC15" stroke-width="3" stroke-dasharray="4 3"/>
+              <line x1="62" y1="28" x2="62" y2="68" stroke="#F59E0B" stroke-width="3" stroke-dasharray="5 2"/>
+              <line x1="44" y1="40" x2="44" y2="75" stroke="#FDE047" stroke-width="2.5" stroke-dasharray="3 3"/>
+            </svg>
+            <span class="text-xs font-bold text-[#064E3B] leading-tight">Wheat Yellow Rust</span>
+          </button>
+
+          <!-- Sample 2: Tomato Early Blight -->
+          <button type="button" onclick="selectSampleLeaf('tomato')" id="sample-btn-tomato"
+            class="sample-leaf-btn p-2.5 rounded-2xl border border-emerald-200 hover:border-emerald-500 bg-white flex flex-col items-center text-center transition">
+            <svg viewBox="0 0 100 100" class="w-14 h-14 mb-1.5">
+              <path d="M50 10 C78 24, 84 62, 50 90 C16 62, 22 24, 50 10 Z" fill="#16A34A" stroke="#14532D" stroke-width="2.5"/>
+              <path d="M50 14 L50 88 M50 38 L30 28 M50 52 L72 42 M50 66 L32 58" stroke="#BBF7D0" stroke-width="1.8"/>
+              <!-- Concentric Brown Blight Lesions -->
+              <circle cx="36" cy="44" r="8" fill="#78350F" stroke="#F59E0B" stroke-width="2"/>
+              <circle cx="64" cy="58" r="9" fill="#713F12" stroke="#FDE047" stroke-width="2"/>
+              <circle cx="44" cy="70" r="6" fill="#92400E" stroke="#F59E0B" stroke-width="1.5"/>
+            </svg>
+            <span class="text-xs font-bold text-[#064E3B] leading-tight">Tomato Early Blight</span>
+          </button>
+
+          <!-- Sample 3: Rice Brown Spot -->
+          <button type="button" onclick="selectSampleLeaf('rice')" id="sample-btn-rice"
+            class="sample-leaf-btn p-2.5 rounded-2xl border border-emerald-200 hover:border-emerald-500 bg-white flex flex-col items-center text-center transition">
+            <svg viewBox="0 0 100 100" class="w-14 h-14 mb-1.5">
+              <path d="M50 6 C64 30, 66 70, 50 94 C34 70, 36 30, 50 6 Z" fill="#22C55E" stroke="#15803D" stroke-width="2.5"/>
+              <path d="M50 10 L50 92" stroke="#DCFCE7" stroke-width="2"/>
+              <!-- Oval Brown Spots -->
+              <ellipse cx="42" cy="34" rx="4" ry="6" fill="#7C2D12" stroke="#FDBA74" stroke-width="1.5"/>
+              <ellipse cx="57" cy="48" rx="4.5" ry="7" fill="#7C2D12" stroke="#FDE047" stroke-width="1.5"/>
+              <ellipse cx="43" cy="64" rx="4" ry="6.5" fill="#9A3412" stroke="#FDBA74" stroke-width="1.5"/>
+              <ellipse cx="55" cy="76" rx="3.5" ry="5" fill="#7C2D12"/>
+            </svg>
+            <span class="text-xs font-bold text-[#064E3B] leading-tight">Rice Brown Spot</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Right: Live Scan Viewport & Diagnostic Report -->
+  <div class="lg:col-span-7 bg-white rounded-3xl p-6 shadow-lg border border-emerald-200 flex flex-col justify-between">
+    <div class="grid grid-cols-1 md:grid-cols-12 gap-5 items-center">
+      <!-- Leaf Viewport -->
+      <div class="md:col-span-5">
+        <div id="leafViewport" class="relative w-full h-64 rounded-2xl bg-gradient-to-b from-emerald-950 to-emerald-900 border-2 border-emerald-600 flex items-center justify-center overflow-hidden shadow-inner">
+          <div id="scanLaser" class="scan-line hidden"></div>
+          <div id="leafPreviewContent" class="p-4 flex flex-col items-center justify-center">
+            <!-- Default Wheat Yellow Rust Large SVG -->
+            <svg viewBox="0 0 120 120" class="w-40 h-40 drop-shadow-lg">
+              <path d="M60 8 C90 32, 95 78, 60 112 C25 78, 30 32, 60 8 Z" fill="#65A30D" stroke="#ECFCCB" stroke-width="2.5"/>
+              <path d="M60 14 L60 108" stroke="#ECFCCB" stroke-width="2.5"/>
+              <line x1="45" y1="34" x2="45" y2="78" stroke="#FACC15" stroke-width="4" stroke-dasharray="5 3"/>
+              <line x1="75" y1="32" x2="75" y2="82" stroke="#F59E0B" stroke-width="4" stroke-dasharray="6 3"/>
+              <line x1="52" y1="46" x2="52" y2="90" stroke="#FDE047" stroke-width="3" stroke-dasharray="4 3"/>
+            </svg>
+            <span class="mt-2 text-xs font-semibold text-emerald-200 bg-emerald-950/80 px-3 py-1 rounded-full">Sample: Wheat Leaf (Rabi)</span>
+          </div>
+        </div>
+
+        <button onclick="runLeafScan()" id="analyzeLeafBtn"
+          class="mt-3.5 w-full py-3.5 px-4 rounded-xl bg-gradient-to-r from-[#064E3B] to-emerald-700 hover:from-emerald-800 hover:to-emerald-600 text-white font-bold text-sm shadow-md flex items-center justify-center gap-2 transition transform active:scale-95">
+          <i class="fa-solid fa-magnifying-glass-chart text-[#F59E0B]"></i>
+          <span>Analyze Leaf with AI</span>
+        </button>
+      </div>
+
+      <!-- Diagnostic Output Card -->
+      <div class="md:col-span-7 bg-[#FEFCE8] rounded-2xl p-5 border border-amber-200">
+        <div class="flex items-center justify-between gap-2 mb-2">
+          <span class="text-xs font-bold uppercase tracking-wider text-amber-800">AI Vision Diagnosis</span>
+          <span id="diagConfidence" class="px-2.5 py-1 rounded-full bg-emerald-600 text-white text-xs font-bold">96.4% Confidence</span>
+        </div>
+        <h3 id="diagTitle" class="text-2xl font-bold text-[#064E3B]">Wheat Yellow Rust (Stripe Rust)</h3>
+        <p id="diagPathogen" class="text-xs font-semibold text-emerald-700 mb-3">Pathogen: <em>Puccinia striiformis</em> • Fungal Infection</p>
+
+        <!-- Severity Meter -->
+        <div class="mb-4">
+          <div class="flex justify-between text-xs font-bold mb-1">
+            <span class="text-emerald-900">Infection Severity</span>
+            <span id="diagSeverityText" class="text-amber-700">Moderate (42% Leaf Area)</span>
+          </div>
+          <div class="w-full h-2.5 bg-emerald-200 rounded-full overflow-hidden">
+            <div id="diagSeverityBar" class="h-full bg-gradient-to-r from-[#10B981] via-[#F59E0B] to-red-500 rounded-full transition-all duration-500" style="width: 42%;"></div>
+          </div>
+        </div>
+
+        <!-- Treatment Plan -->
+        <div class="space-y-2.5 text-xs text-emerald-950">
+          <div class="p-3 rounded-xl bg-white border border-emerald-200">
+            <p class="font-bold text-[#064E3B] mb-0.5"><i class="fa-solid fa-flask text-[#10B981] mr-1"></i> Recommended Cure &amp; Dosage:</p>
+            <p id="diagRemedy">Spray <strong>Propiconazole 25% EC @ 1 ml/liter</strong> of water (200L/acre). Repeat after 15 days if cool humid weather persists.</p>
+          </div>
+          <div class="p-3 rounded-xl bg-white border border-emerald-200">
+            <p class="font-bold text-amber-800 mb-0.5"><i class="fa-solid fa-seedling text-[#F59E0B] mr-1"></i> Organic / Preventive Advisory:</p>
+            <p id="diagOrganic">Avoid excess nitrogen top-dressing; remove infected border weeds and apply Trichoderma bio-fungicide.</p>
+          </div>
+        </div>
+
+        <!-- Yield Saved Footer -->
+        <div class="mt-3.5 pt-3 border-t border-amber-200 flex items-center justify-between text-xs">
+          <span class="font-semibold text-emerald-800">Estimated Yield Protected:</span>
+          <span id="diagYieldSaved" class="font-bold text-emerald-700 bg-emerald-100 px-2.5 py-1 rounded-lg">+4.5 Quintals / Acre (~₹10,800)</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
