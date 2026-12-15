@@ -1,0 +1,1 @@
+openTeamModal() { document.getElementById('teamModal').classList.remove('hidden'); } function closeTeamModal() { document.getElementById('teamModal').classList.add('hidden'); }
