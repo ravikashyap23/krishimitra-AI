@@ -1,0 +1,99 @@
+section id="panel-advisor" class="module-panel grid grid-cols-1 lg:grid-cols-12 gap-6">
+  <!-- Left Sidebar: Voice Assistant & Quick Farmer Prompts -->
+  <div class="lg:col-span-4 flex flex-col gap-5">
+    <!-- Voice Mic Card -->
+    <div class="bg-gradient-to-br from-[#064E3B] to-[#047857] text-white rounded-3xl p-6 shadow-lg border border-emerald-600 relative overflow-hidden">
+      <div class="flex items-center justify-between mb-3">
+        <span class="px-3 py-1 rounded-full bg-amber-400/20 text-amber-300 text-xs font-bold border border-amber-400/30">
+          <i class="fa-solid fa-wave-square mr-1"></i> Bhashini + Gemini Voice
+        </span>
+        <span id="activeLangBadge" class="text-xs font-semibold text-emerald-200 bg-emerald-950/60 px-2.5 py-1 rounded-lg">English</span>
+      </div>
+      <h2 id="ui-voice-title" class="text-xl font-bold mb-1.5">Speak Your Farm Query</h2>
+      <p id="ui-voice-desc" class="text-xs text-emerald-100/90 mb-5 leading-relaxed">
+        Tap the mic to speak in your dialect or simulate a field voice recording from a smallholder farmer.
+      </p>
+
+      <!-- Mic Button + Waveform -->
+      <div class="flex flex-col items-center justify-center py-3">
+        <button id="micBtn" onclick="triggerVoiceSimulation()"
+          class="w-20 h-20 rounded-full bg-gradient-to-tr from-[#F59E0B] to-amber-300 hover:from-amber-400 hover:to-yellow-200 text-[#064E3B] flex items-center justify-center text-3xl shadow-xl ring-8 ring-emerald-400/20 transition transform hover:scale-105 active:scale-95">
+          <i class="fa-solid fa-microphone" id="micIcon"></i>
+        </button>
+
+        <!-- Animated Waveform (Hidden until recording) -->
+        <div id="voiceWaveBox" class="hidden mt-4 flex flex-col items-center">
+          <div class="flex items-center gap-1.5 h-7">
+            <span class="wave-bar w-1.5 h-6 bg-[#F59E0B] rounded-full"></span>
+            <span class="wave-bar w-1.5 h-7 bg-emerald-300 rounded-full"></span>
+            <span class="wave-bar w-1.5 h-5 bg-[#F59E0B] rounded-full"></span>
+            <span class="wave-bar w-1.5 h-7 bg-emerald-300 rounded-full"></span>
+            <span class="wave-bar w-1.5 h-6 bg-[#F59E0B] rounded-full"></span>
+          </div>
+          <p id="voiceStatusText" class="text-xs text-amber-200 font-semibold mt-1.5">Listening in local dialect...</p>
+        </div>
+        <p id="micHintText" class="text-xs text-emerald-200 mt-3 font-medium">Tap Mic for Live / Simulated Voice Input</p>
+      </div>
+    </div>
+
+    <!-- Quick-Ask Farmer Scenarios -->
+    <div class="bg-white rounded-3xl p-5 shadow-md border border-emerald-200">
+      <h3 id="ui-quick-title" class="text-sm font-bold uppercase tracking-wider text-emerald-800 mb-3 flex items-center gap-2">
+        <i class="fa-solid fa-bolt text-[#F59E0B]"></i> Quick Farmer Scenarios
+      </h3>
+      <div id="quickPromptsContainer" class="flex flex-col gap-2.5">
+        <!-- Populated dynamically based on selected language -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Right Panel: Interactive Gen-AI Chat Workspace -->
+  <div class="lg:col-span-8 bg-white rounded-3xl shadow-lg border border-emerald-200 flex flex-col h-[620px] overflow-hidden">
+    <!-- Chat Header -->
+    <div class="px-5 py-4 bg-emerald-50/90 border-b border-emerald-200 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-full bg-[#064E3B] text-[#F59E0B] flex items-center justify-center font-bold">
+          <i class="fa-solid fa-robot"></i>
+        </div>
+        <div>
+          <h3 class="font-bold text-[#064E3B] text-base">KrishiMitra Gen-AI Agronomist</h3>
+          <p class="text-xs text-emerald-700">Structured Output: Diagnosis • Organic &amp; Chemical Cure • Dosage • Scheme Alert</p>
+        </div>
+      </div>
+      <button onclick="resetChat()" class="text-xs font-semibold text-emerald-700 hover:text-emerald-950 px-3 py-1.5 rounded-xl bg-white border border-emerald-200 shadow-sm">
+        <i class="fa-solid fa-rotate-right mr-1"></i> Clear
+      </button>
+    </div>
+
+    <!-- Chat Messages Stream -->
+    <div id="chatMessages" class="flex-grow p-5 overflow-y-auto space-y-4 bg-[#FEFCE8]/40">
+      <!-- Initial Welcome Message -->
+      <div class="flex items-start gap-3">
+        <div class="w-9 h-9 rounded-full bg-[#064E3B] text-white flex items-center justify-center shrink-0 mt-1">
+          <i class="fa-solid fa-seedling text-sm text-[#F59E0B]"></i>
+        </div>
+        <div class="bg-white border border-emerald-200 rounded-2xl rounded-tl-none p-4 shadow-sm max-w-2xl">
+          <p class="text-sm text-emerald-950 leading-relaxed" id="welcomeChatMsg">
+            Namaste! 🙏 I am <strong>KrishiMitra AI</strong>. Ask me anything about crop diseases, fertilizer dosage, irrigation schedules, local mandi prices, or government schemes (PM-KISAN / PMFBY) in English, Hindi, Marathi, Bengali, or Bhojpuri.
+          </p>
+          <div class="mt-2.5 flex flex-wrap gap-1.5">
+            <span class="text-[11px] font-semibold px-2 py-0.5 rounded-md bg-emerald-100 text-emerald-800">ICAR Knowledge Base</span>
+            <span class="text-[11px] font-semibold px-2 py-0.5 rounded-md bg-amber-100 text-amber-900">Safety Verified Dosage</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Chat Input Footer -->
+    <form onsubmit="handleChatSubmit(event)" class="p-4 bg-white border-t border-emerald-200 flex items-center gap-2.5">
+      <input type="text" id="chatInput" required
+        placeholder="Ask a farming question (e.g., Yellow rust on wheat leaves)..."
+        class="flex-grow px-4 py-3 rounded-xl bg-[#FEFCE8] border border-emerald-300 text-sm text-emerald-950 placeholder-emerald-600/70 focus:outline-none focus:ring-2 focus:ring-[#10B981]" />
+      <button type="submit" id="sendChatBtn"
+        class="px-5 py-3 rounded-xl bg-[#064E3B] hover:bg-emerald-800 text-white font-bold text-sm shadow-md flex items-center gap-2 transition">
+        <span id="ui-send-btn">Ask AI</span>
+        <i class="fa-solid fa-paper-plane text-[#F59E0B]"></i>
+      </button>
+    </form>
+  </div>
+</section>
