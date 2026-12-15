@@ -1,0 +1,36 @@
+!-- Controls: Language Selector & Team Modal Trigger -->
+  <div class="flex items-center gap-2.5 sm:gap-3">
+    <!-- Offline/Online Mode Pill -->
+    <button id="offlineToggleBtn" onclick="toggleEdgeMode()" title="Simulate low-connectivity rural farm mode"
+      class="hidden md:inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-emerald-900/80 hover:bg-emerald-800 text-amber-300 border border-amber-400/30 transition">
+      <i class="fa-solid fa-wifi" id="netIcon"></i>
+      <span id="netLabel">Hybrid Cloud + Edge</span>
+    </button>
+
+    <!-- Language Selector -->
+    <div class="relative">
+      <label for="langSelect" class="sr-only">Select Language</label>
+      <div class="flex items-center bg-emerald-900/90 border border-emerald-500/50 rounded-xl px-2.5 py-1.5">
+        <i class="fa-solid fa-language text-[#F59E0B] mr-2 text-base"></i>
+        <select id="langSelect" onchange="changeLanguage(this.value)"
+          class="bg-transparent text-white text-xs sm:text-sm font-semibold focus:outline-none cursor-pointer pr-1">
+          <option value="en" class="text-emerald-950">English</option>
+          <option value="hi" class="text-emerald-950">हिंदी (Hindi)</option>
+          <option value="mr" class="text-emerald-950">मराठी (Marathi)</option>
+          <option value="bn" class="text-emerald-950">বাংলা (Bengali)</option>
+          <option value="bh" class="text-emerald-950">भोजपुरी (Bhojpuri)</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Team Info Button -->
+    <button onclick="openTeamModal()"
+      class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-[#F59E0B] hover:bg-amber-400 text-[#064E3B] font-bold text-xs sm:text-sm shadow-md transition transform active:scale-95">
+      <i class="fa-solid fa-users"></i>
+      <span id="ui-team-btn">Team Info</span>
+    </button>
+  </div>
+</div>
+AI, ML & Gen-AI Track | ICAR-Grounded Zero-Hallucination RAG | Edge-Ready Leaf Vision Triage
+Lead: Shanu Goyal (SKIT Jaipur)
+Voice & Chat AI Leaf Disease Scanner Mandi & Weather Govt. Scheme Matcher
