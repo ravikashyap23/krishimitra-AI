@@ -1,0 +1,6 @@
+<title>KrishiMitra AI — HackRush 2026 Interactive Prototype</title> <script src="https://cdn.tailwindcss.com"></script> <style> body { font-family: 'Inter', sans-serif; background-color: #FEFCE8; color: #064E3B; } h1, h2, h3, .font-display { font-family: 'Space Grotesk', sans-serif; } /* Custom scanning laser animation */ @keyframes scanLaser { 0% { top: 8%; opacity: 0.9; } 50% { top: 88%; opacity: 1; } 100% { top: 8%; opacity: 0.9; } } .scan-line { position: absolute; left: 4%; right: 4%; height: 3px; background: linear-gradient(90deg, transparent, #10B981, #F59E0B, #10B981, transparent); box-shadow: 0 0 14px #10B981, 0 0 6px #F59E0B; animation: scanLaser 1.6s ease-in-out infinite; z-index: 20; } /* Voice waveform pulse */ @keyframes wavePulse { 0%, 100% { transform: scaleY(0.35); } 50% { transform: scaleY(1); } } .wave-bar { animation: wavePulse 0.7s ease-in-out infinite; } .wave-bar:nth-child(2) { animation-delay: 0.12s; } .wave-bar:nth-child(3) { animation-delay: 0.24s; } .wave-bar:nth-child(4) { animation-delay: 0.36s; } .wave-bar:nth-child(5) { animation-delay: 0.48s; }
+/* Custom scrollbar */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: #ECFDF5; }
+::-webkit-scrollbar-thumb { background: #10B981; border-radius: 9999px; }
+</style>
