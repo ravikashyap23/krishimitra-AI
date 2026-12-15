@@ -1,0 +1,13 @@
+e.preventDefault(); const land = parseFloat(document.getElementById('schemeLandInput').value) || 2.5; const crop = document.getElementById('schemeCropInput').value; const state = document.getElementById('schemeStateInput').value; const isSmallMarginal = land <= 5.0; const kccLimit = Math.round(land * 42000).toLocaleString('en-IN'); const schemes = [ { name: "PM-KISAN Samman Nidhi", benefit: "₹6,000 / Year (3 Installments)", tag: isSmallMarginal ? "Priority Smallholder Eligible" : "All Landholding Farmers", desc: "Direct income support transferred directly to Aadhaar-seeded bank account for seeds & inputs.", steps: ["Verify Aadhaar e-KYC on pmkisan.gov.in", "Upload Land Record (Khatauni / RoR)", "Confirm NPCI DBT bank seeding"] }, { name: "Pradhan Mantri Fasal Bima Yojana (PMFBY)", benefit: crop === 'horticulture' ? "Up to ₹85,000/Ha Cover (5% Cap)" : "Up to ₹52,000/Ha Cover (1.5% Cap)", tag: "Weather & Pest Loss Protection", desc: "Comprehensive yield & post-harvest loss insurance against unseasonal rain, hailstorm, and pest outbreaks.", steps: ["Apply via CSC or Bank before cutoff date", "Submit Sowing Certificate & Land ID", "Report crop loss within 72 hrs on app"] }, { name: "Kisan Credit Card (KCC) Short-Term Loan", benefit: `Est. Credit Limit: ₹${kccLimit} @ 4% p.a.`, tag: "3% Interest Subvention", desc: "Timely working capital credit for fertilizers, irrigation diesel/power, and post-harvest storage.", steps: ["Submit 1-page KCC form at Rural/Co-op Bank", "Attach Land Copy & Aadhaar/PAN", "Zero collateral required up to ₹1.60 Lakh"] }, { name: `${state} State Micro-Irrigation & Soil Health Subsidy`, benefit: isSmallMarginal ? "55% Subsidy on Drip/Sprinkler" : "45% Subsidy on Drip/Sprinkler", tag: "Free Soil Health Card + NPK Guide", desc: "Subsidized solar/drip irrigation equipment plus free district soil testing to cut fertilizer cost by 20%.", steps: ["Register on State Agri Portal with Farmer ID", "Collect free Soil Health Card at Block Office", "Select empaneled drip/sprinkler vendor"] } ]; document.getElementById('schemeSummaryBanner').textContent = `${schemes.length} Verified Schemes Matched for ${land} Acres • ${state}`; const grid = document.getElementById('matchedSchemesGrid'); grid.innerHTML = schemes.map(s => `
+${s.tag}
+${s.name}
+${s.benefit}
+
+${s.desc}
+
+Application Checklist:
+
+${s.steps.map(st => `
+${st}
+`).join('')}
+`).join(''); } 
