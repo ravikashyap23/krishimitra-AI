@@ -22,6 +22,7 @@ LLMs / Generative AI & Multi-Agent Pipelines: Interprets farmer queries in local
 Domain Knowledge & External Data: Pairs agricultural guides, crop datasets, and verified advisory rules with weather forecasts, mandi/market data, and scheme information.
 
 User-Friendly Interfaces: Runs on web apps, mobile apps, or conversational assistants designed for quick use in the field.
+done
 
 
       
